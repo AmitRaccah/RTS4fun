@@ -1,0 +1,20 @@
+{
+    "name": "RTSLab.Runtime",
+    "rootNamespace": "RTSLab.Runtime",
+    "references": [
+        "RTSLab.Core",
+        "VContainer",
+        "VContainer.Unity",
+        "UniTask",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

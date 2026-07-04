@@ -1,0 +1,20 @@
+{
+    "name": "RTSLab.DI",
+    "rootNamespace": "RTSLab.DI",
+    "references": [
+        "RTSLab.Core",
+        "RTSLab.Runtime",
+        "VContainer",
+        "VContainer.Unity",
+        "UniTask"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

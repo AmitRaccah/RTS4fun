@@ -1,0 +1,36 @@
+# RTS Production Lab — Git attributes
+# Unity smart-merge for YAML assets. Each dev must register the merge driver once:
+#   git config merge.unityyamlmerge.name "Unity SmartMerge"
+#   git config merge.unityyamlmerge.driver '"<UnityHub>/Editor/<version>/Editor/Data/Tools/UnityYAMLMerge" merge -p %O %B %A %A'
+# See Assets/_RTS_Lab/Docs/03_Workflows.md §1.3.
+
+* text=auto
+
+# Source
+*.cs      text diff=csharp
+*.cginc   text
+*.shader  text
+*.md      text
+
+# Unity YAML — enable smart merge, force LF (Unity serializes with LF)
+*.unity       merge=unityyamlmerge eol=lf
+*.prefab      merge=unityyamlmerge eol=lf
+*.asset       merge=unityyamlmerge eol=lf
+*.mat         merge=unityyamlmerge eol=lf
+*.anim        merge=unityyamlmerge eol=lf
+*.controller  merge=unityyamlmerge eol=lf
+*.meta        merge=unityyamlmerge eol=lf
+
+# Binary assets — never line-merge
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.psd  binary
+*.fbx  binary
+*.obj  binary
+*.wav  binary
+*.mp3  binary
+*.ogg  binary
+*.dll  binary
+*.unitypackage binary
