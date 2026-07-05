@@ -6,6 +6,34 @@ Legend — **Type**: `IFace` interface · `Svc` service (plain C#) · `MB` MonoB
 
 ---
 
+## ✅ BUILT STATUS (authoritative — reflects the actual code; the plan tables below may differ)
+
+**Status:** Package 0 (DI · `SignalBus` · scene loader) ✅ · Week 1 (teams · camera · input · selection · units · movement · commands · pooling · factory) ✅ · Week 2 (combat · capture · economy · objectives · AI) ✅ — **all code-complete & compiling**. Week 3–4 (buildings · FEEL · UI · extra maps) not started.
+
+Where this section disagrees with the plan tables below, **this section wins**. Key deltas from the original plan:
+- **`SignalBus` and the `ILogService` interface live in `RTSLab.Core`** (not Runtime) — dependency-free primitives every layer needs.
+- **Event bus = `SignalBus` + typed signal structs** — the planned `IGameEventBus`/`IUIEventBus` were not built.
+- **AI = `AiDirector`** — one `ITickable` director for all non-player teams, registered in `ProjectLifetimeScope` (not `SimpleTeamAiController` in a map scope).
+- **Commands use a `CommandRequest` value** dispatched to `ICommandReceiver` — no `ICommand` object hierarchy.
+- **`MapLifetimeScope` only injects scene-placed objects** (zones + hand-placed units). Services live in one root scope; the planned per-map `IMapContext`/`MapContext` and per-map service scopes were **not** built (single-root-scope model — see `00 §9`).
+- **`ResourceService` uses a `Dictionary<int,int>`** — there is no `TeamResourceState` class.
+- **Registries added** (not in the original plan): `ISelectableRegistry`, `ICaptureZoneRegistry`, `IUnitRegistry`.
+- **Dev helper added**: `DebugSpawnService` + `DebugSpawnSettings`.
+
+### Actual scripts on disk (by assembly)
+
+**`RTSLab.Core`** — `TeamId`, `TeamRelation`, `ITeamService`, `ITeamRelationService`; SOs `TeamDefinition`, `TeamSetupDefinition` (+`RelationOverride`), `UnitDefinition`, `ObjectiveDefinition` (+`ObjectiveType`), `BootConfig`; component interfaces `ITeamMember`, `ITeamAssignable`, `IHealth`, `ISelectable`, `IMovable`, `ICommandReceiver`, `IAttacker`, `ICaptureZone`; service interfaces `ISceneLoader`, `IInputService`, `ISelectionService`, `ICommandService`, `ICameraService`, `IPoolService`, `IUnitFactory`, `IResourceService`, `IObjectiveService`, `ICaptureZoneRegistry`, `IUnitRegistry`; `CommandType`+`CommandRequest`; `ObjectiveProgress`; `ILogService`; `SignalBus` + signal files (`Scene`, `Gameplay`, `Capture`, `Economy`, `Objective`).
+
+**`RTSLab.Runtime`** — infra `UnityLogService`, `SceneLoaderService`, `PoolService`; teams `TeamService`, `TeamRelationService`, `TeamRelationRules`, `TeamComponent`, `TeamColorApplier`, `TeamsRegistration`; input/camera `InputService`, `RtsCameraController`; selection `SelectionService`, `ISelectableRegistry`, `SelectableComponent`, `SelectionRingView`, `BoxSelectionView`, `PlayerInputController`, `InteractionRegistration`; units `UnitAuthoring`, `UnitController`, `HealthComponent`, `UnitMovement`, `UnitCommandReceiver`, `UnitFactory`, `UnitsRegistration`; combat `UnitAttack`; movement `DestinationMarker`; capture `CaptureZoneAuthoring`, `CaptureZoneController`, `CaptureZoneRegistry`; economy `ResourceService`, `CaptureResourcesRegistration`; objectives/AI `UnitRegistry`, `ObjectivesConfig`, `ObjectiveService`, `AiDirector`, `ObjectivesAiRegistration`; debug `DebugSpawnSettings`, `DebugSpawnService`.
+
+**`RTSLab.DI`** — `ProjectLifetimeScope` (root — registers everything via the per-feature `*Registration` helpers), `MapLifetimeScope` (injects scene objects), `Bootstrapper`.
+
+**`RTSLab.Tests.EditMode`** — `TeamRelationRulesTests`.
+
+> Each feature exposes a static `*Registration` class (its DI wiring); `ProjectLifetimeScope` calls them. That replaced the planned separate "Installer" scripts.
+
+---
+
 ## RTSLab.Core — domain (`Scripts/Core/…`)
 
 ### Teams & relations (`Core/Teams`)
@@ -94,7 +122,7 @@ Legend — **Type**: `IFace` interface · `Svc` service (plain C#) · `MB` MonoB
 ### Infrastructure services
 | Script | Type | Responsibility | Inspector | DI deps | Non-prog | Scope |
 |---|---|---|---|---|---|---|
-| `SignalBus` | Svc | typed pub/sub (in-project, studio-API shape) | — | — | ⬜ | G |
+| `SignalBus` | Svc | typed pub/sub (in-project, studio-API shape) — **lives in `RTSLab.Core`**, not Runtime | — | — | ⬜ | G |
 | `LogService` | Svc | `ILogService` → Unity console (runtime logging seam) | — | — | ⬜ | G |
 | `TeamService` | Svc | `ITeamService` over a `TeamSetupDefinition` | — | setup SO | ⬜ | G |
 | `TeamRelationService` | Svc | `ITeamRelationService` over the relation matrix | — | setup SO | ⬜ | G |

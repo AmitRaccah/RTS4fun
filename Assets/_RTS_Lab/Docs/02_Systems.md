@@ -99,7 +99,7 @@ Building (cube prefab)
 - `ObjectivePresenter` → `ObjectiveTrackerView`.
 
 ## 11. AI (minimal, scripted)
-- `SimpleTeamAiController` per AI team (Team 1, Team 2; Team 3 neutral/passive-hostile), registered in `MapLifetimeScope` as an `ITickable`.
+- **Built as `AiDirector`** — a single `ITickable` director registered in `ProjectLifetimeScope` that drives *every* non-player team (any `TeamDefinition` with `Is Player Controlled` off; no per-team controller). It reads `IUnitRegistry` + `ICaptureZoneRegistry` and issues world-space commands through `ICommandReceiver` — the same pipeline the player uses, so it needs no camera and runs headless.
 - Behavior loop (interval-driven, not per-frame heavy):
   1. Ensure production: its building's `UnitProducer` already spawns; AI just directs output.
   2. Gather its idle units (from `UnitSpawnedSignal` bookkeeping), send them toward the nearest non-owned capture zone **using `ICommandService`/`ICommandReceiver`** (same pipeline as the player).
