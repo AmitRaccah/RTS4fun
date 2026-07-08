@@ -1,12 +1,17 @@
-# Team Tasks — Modeler & Tech Artist (single source of truth)
+# Team Tasks — the ONLY task list
 
-> **This is the ONE task file for the two non-programmers.** It replaces the old per-ticket backlog and the Week-1/Week-2 setup runbooks (their steps are folded in here). Strategy stays in `04_FourWeek_Plan.md`; architecture in `00`–`02`; the built-code inventory in `01 → BUILT STATUS`.
->
-> All Week 1 + Week 2 **code is done and compiling** — these are the **Unity authoring** tasks. Each is JIRA-ready: owner, week, estimate, dependencies, click-by-click steps, acceptance criteria (Definition of Done).
->
-> **IDs:** `A#` = Tech Artist · `M#` = Modeler · `L#` = Lead (code, listed at the end for context). Do your lane in number order; cross-lane dependencies are called out. Story points ≈ ½ day for a Unity-new person.
->
-> **Global DoD (every task):** work on a `content/*` branch, PR opened, **no Console errors on Play**, the Lead opened the scene/prefab and confirmed the acceptance criteria.
+⚠️ **All tasks are in THIS file — nowhere else.** The 4-week plan, the old backlog, and the setup runbooks were deleted to end the confusion.
+
+## Who opens what in JIRA
+| Person | Their tasks | Count |
+|---|---|---|
+| 🎨 **Tech Artist** | **A1, A2, A3** | 3 |
+| 🧱 **Modeler** | **M1, M2, M3, M4, M5, M6** | 6 |
+| 🔧 **Lead (you)** | L1–L4 — code/gates; assign to yourself or skip | 4 |
+
+Week 1 + Week 2 **code is done & compiling** — these are the Unity **authoring** steps. Every task below has: owner · week · estimate · dependencies · click-by-click steps · acceptance criteria.
+
+**Global Definition of Done (every task):** branch `content/*` → open a PR → **no Console errors on Play** → the Lead confirms the acceptance criteria.
 
 ---
 

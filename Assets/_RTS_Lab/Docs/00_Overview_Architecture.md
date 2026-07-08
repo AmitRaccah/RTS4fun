@@ -12,7 +12,7 @@ This document set:
 | `01_Script_Manifest.md` | Every script: type, path, responsibility, inspector fields, DI deps, events, scope |
 | `02_Systems.md` | Input, camera, selection, movement, units, buildings, combat, capture, resources, objectives, AI, UI, pooling |
 | `03_Workflows.md` | Git workflow, prefab rules, non-programmer authoring workflows, performance, debug tools |
-| `04_FourWeek_Plan.md` | Week-by-week plan, roles, Definition of Done, risks, cut list |
+| `Team_Tasks.md` | **The task list** — every Unity authoring task split by role (Tech Artist / Modeler / Lead), JIRA-ready |
 
 ---
 
